@@ -10,34 +10,33 @@ import java.util.stream.IntStream;
 
 public class StreamApiHelper
 {
-    static double MedianNums(List<Integer> nums){
+    //метод, возвращающий среднее значение списка целых чисел
+    static double medianNums(List<Integer> nums){
         IntStream streamInt = nums.stream().mapToInt(Integer::intValue);
         return streamInt.average().getAsDouble();
     }
 
 
-    static void Display(List list){
+    static void display(List list){
         for (var el : list){
             System.out.println(el);
         }
     }
 
-    static void Display(Map<String,String> map){
+    static void display(Map<String,String> map){
         for (Map.Entry<String,String> el : map.entrySet()){
             System.out.println(el.getKey() + " " + el.getValue());
         }
     }
 
-    static List<String> ToUpper(List<String> strings){
-        var t = strings.stream().map(String::toUpperCase).toList();
-        strings.clear();
-        strings.addAll(t);
-        return strings;
-
+    //метод, приводящий все строки в списке в верхний регистр и добавляющий к ним префикс «new»
+    static List<String> toUpper(List<String> strings){
+        return strings.stream().map(s -> "new" + s.toUpperCase()).collect(Collectors.toList());
     }
 
 
-    static List<Integer> CountQuad(List<Integer> nums){
+    //метод, возвращающий список квадратов всех встречающихся только один раз элементов списка
+    static List<Integer> countQuad(List<Integer> nums){
         Map<Integer, Long> freq = nums.stream().collect(Collectors.groupingBy(Function.identity(), Collectors.counting()));
         IntStream streamInt = nums.stream().mapToInt(Integer::intValue);
         List<Integer> res = new java.util.ArrayList<>();
@@ -53,16 +52,18 @@ public class StreamApiHelper
     }
 
 
-
+    //метод, принимающий на вход коллекцию и возвращающий ее последний элемент или кидающий исключение, если коллекция пуста
     static Object getLast(Collection collection) throws Throwable {
         return collection.stream().reduce((first,second) -> second).orElseThrow(()->new ObjectCollectedException());
     }
 
+    //метод, принимающий на вход массив целых чисел, возвращающий сумму чётных чисел или 0, если чётных чисел нет
     static int sumEven(int[] nums){
         IntStream streamInt = Arrays.stream(nums);
         return streamInt.filter((x) ->  x % 2 == 0).sum();
     }
 
+    //метод, преобразовывающий все строки в списке в Map, где первый символ – ключ, оставшиеся – значение
     static Map<String,String> toStringsMap(List<String> strings){
         List<String> list = new java.util.ArrayList<>(List.of());
         list.addAll(strings);

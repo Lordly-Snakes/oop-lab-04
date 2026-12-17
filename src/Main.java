@@ -14,18 +14,18 @@ class Program{
 
 
 
-        System.out.println(StreamApiHelper.MedianNums(nums));
+        System.out.println(StreamApiHelper.medianNums(nums));
 
 
 
-        StreamApiHelper.Display(strs);
-        strs = (ArrayList<String>) StreamApiHelper.ToUpper(strs);
+        StreamApiHelper.display(strs);
+        strs = (ArrayList<String>) StreamApiHelper.toUpper(strs);
 
-        StreamApiHelper.Display(strs);
+        StreamApiHelper.display(strs);
 
-        StreamApiHelper.Display(nums);
+        StreamApiHelper.display(nums);
 
-        StreamApiHelper.Display(StreamApiHelper.CountQuad(nums));
+        StreamApiHelper.display(StreamApiHelper.countQuad(nums));
 
 
         try {
@@ -42,7 +42,7 @@ class Program{
 
         Map<String,String> test = StreamApiHelper.toStringsMap(strs);
 
-        StreamApiHelper.Display(test);
+        StreamApiHelper.display(test);
 
     }
 }
